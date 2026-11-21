@@ -1,8 +1,9 @@
 """Construye el mapa de lecturas.
 
-Lee un archivo Markdown por libro (libros/*.md), los carriles e hilos
-(datos/carriles.yml) y los esquemas (datos/esquemas.yml), y genera la web
-en _site/index.html a partir de web/plantilla.html.
+Lee un archivo Markdown por libro (libros/*.md), uno por texto del cuaderno
+(cuaderno/*.md), los carriles e hilos (datos/carriles.yml) y los esquemas
+(datos/esquemas.yml), y genera la web en _site/index.html a partir de
+web/plantilla.html.
 
 Uso:  python scripts/construir.py
 """
@@ -40,6 +41,76 @@ def etiqueta_anio(anio):
     if anio is None:
         return None
     return f"{-anio} a. C." if anio < 0 else str(anio)
+
+
+def leer_cuaderno(ids_libros, esquemas, errores):
+    """Textos breves: artículos, números de revista, folletos. No van en el mapa."""
+    rutas = sorted((RAIZ / "cuaderno").glob("*.md"))
+    ids = {r.stem for r in rutas}
+    textos = []
+    for ruta in rutas:
+        try:
+            d, s = leer_libro(ruta)
+        except Exception as e:
+            errores.append(f"cuaderno/{ruta.name}: {e}")
+            continue
+
+        def mal(msg):
+            errores.append(f"cuaderno/{ruta.name}: {msg}")
+
+        if ruta.stem in ids_libros:
+            mal(f"ya hay un libro con el nombre '{ruta.stem}'; cambia el nombre del archivo")
+        for campo in ("titulo", "fuente"):
+            if not d.get(campo):
+                mal(f"falta '{campo}'")
+        leido = str(d["leido"]) if d.get("leido") else None
+        if not leido:
+            mal("falta 'leido' (año o año-mes)")
+        elif re.fullmatch(r"\d{4}", leido):
+            leido += "-06"
+        elif not re.fullmatch(r"\d{4}-(0[1-9]|1[0-2])", leido):
+            mal(f"'leido: {leido}' debe ser AAAA o AAAA-MM")
+        publicado = str(d["publicado"]) if d.get("publicado") else None
+        if publicado and not re.fullmatch(r"\d{4}(-(0[1-9]|1[0-2])(-\d{2})?)?", publicado):
+            mal(f"'publicado: {publicado}' debe ser AAAA, AAAA-MM o AAAA-MM-DD")
+        temas = d.get("temas") or []
+        if not isinstance(temas, list) or not all(isinstance(t, str) and t.strip() for t in temas):
+            mal("'temas' debe ser una lista de palabras, por ejemplo [vivienda, sindicalismo]")
+            temas = []
+        enlace = d.get("enlace")
+        if enlace and not re.match(r"https?://", str(enlace)):
+            mal("'enlace' debe empezar por http:// o https://")
+        conexiones = []
+        for c in d.get("conexiones") or []:
+            if c.get("libro"):
+                if c["libro"] not in ids_libros:
+                    mal(f"la conexión apunta al libro '{c['libro']}', que no existe en libros/")
+                conexiones.append({"to": c["libro"], "kind": "libro", "text": c.get("texto", "")})
+            elif c.get("cuaderno"):
+                if c["cuaderno"] not in ids:
+                    mal(f"la conexión apunta a '{c['cuaderno']}', que no existe en cuaderno/")
+                elif c["cuaderno"] == ruta.stem:
+                    mal("una conexión apunta al propio texto")
+                conexiones.append({"to": c["cuaderno"], "kind": "cuaderno", "text": c.get("texto", "")})
+            else:
+                mal("cada conexión necesita 'libro:' o 'cuaderno:'")
+
+        textos.append({
+            "id": ruta.stem,
+            "title": d.get("titulo"),
+            "author": d.get("autor"),
+            "source": d.get("fuente"),
+            "issue": str(d["numero"]) if d.get("numero") else None,
+            "published": publicado,
+            "read": leido,
+            "topics": [t.strip() for t in temas],
+            "url": str(enlace) if enlace else None,
+            "notes": s.get("notas") or None,
+            "summary": s.get("resumen") or None,
+            "diagram": ruta.stem if ruta.stem in esquemas else None,
+            "links": conexiones,
+        })
+    return textos
 
 
 def main():
@@ -113,18 +184,22 @@ def main():
             "pages": d.get("paginas"),
         })
 
+    cuaderno = leer_cuaderno(ids, esquemas, errores)
+
     if errores:
         print("No se ha construido la web. Hay que corregir:\n  - " + "\n  - ".join(errores))
         sys.exit(1)
 
-    datos = {"lanes": conf["carriles"], "ideas": conf["hilos"], "diagrams": esquemas, "books": libros}
+    datos = {"lanes": conf["carriles"], "ideas": conf["hilos"], "diagrams": esquemas, "books": libros,
+             "notebook": cuaderno}
     plantilla = (RAIZ / "web" / "plantilla.html").read_text(encoding="utf-8")
     js = json.dumps(datos, ensure_ascii=False).replace("</", "<\\/")
     salida = RAIZ / "_site"
     salida.mkdir(exist_ok=True)
     (salida / "index.html").write_text(plantilla.replace("/*DATA*/", js, 1), encoding="utf-8")
     leidos = sum(1 for b in libros if b["status"] == "leido")
-    print(f"Web construida: {len(libros)} libros ({leidos} leídos, {len(libros) - leidos} por leer)")
+    print(f"Web construida: {len(libros)} libros ({leidos} leídos, {len(libros) - leidos} por leer)"
+          f" y {len(cuaderno)} {'texto' if len(cuaderno) == 1 else 'textos'} en el cuaderno")
 
 
 if __name__ == "__main__":

@@ -211,6 +211,39 @@ h2 { margin: 0 0 12px; font-size: 19px; font-weight: 800; letter-spacing: -0.01e
 .bar-row .val { text-align: right; font-weight: 700; font-variant-numeric: tabular-nums; }
 .cov-note { margin: 2px 0 0; font: 14px/1.5 var(--font-body); color: var(--ink-2); }
 
+/* cuaderno: textos breves fuera del mapa */
+.nb-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 20px; }
+.nb-head h2 { margin-bottom: 4px; }
+.nb-count { font-size: 13px; color: var(--ink-3); }
+.nb-lede { margin: 0 0 14px; max-width: 72ch; font: 15px/1.5 var(--font-body); color: var(--ink-2); }
+.nb-topics { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 14px; }
+.nb-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 2px 22px; }
+.nb-row {
+  width: 100%; display: grid; grid-template-columns: 62px minmax(0, 1fr); gap: 10px;
+  align-items: baseline; text-align: left; background: transparent; border: 0;
+  border-top: 1px solid var(--rule); padding: 9px 6px 10px; cursor: pointer;
+}
+.nb-row:hover { background: var(--paper); }
+.nb-row .m { font-size: 12px; color: var(--ink-3); font-variant-numeric: tabular-nums; }
+.nb-row .t { font-size: 14.5px; font-weight: 600; line-height: 1.3; min-width: 0; }
+.nb-row .t small { display: block; font-weight: 400; font-size: 12.5px; color: var(--ink-3); margin-top: 2px; }
+.nb-row .tags { display: block; font-size: 12px; color: var(--ink-3); margin-top: 3px; }
+.nb-row[hidden] { display: none; }
+.d-notes { border-left: 3px solid var(--c); padding-left: 12px; font: 16.5px/1.55 var(--font-body); color: var(--ink); }
+.d-notes p { margin: 0 0 10px; }
+.d-notes ul, .d-notes ol { margin: 0 0 10px; padding-left: 20px; display: flex; flex-direction: column; gap: 5px; }
+.d-notes h4 { margin: 14px 0 6px; font: 800 14px var(--font-display); }
+.d-notes > :first-child { margin-top: 0; }
+.d-notes > :last-child { margin-bottom: 0; }
+div.d-text p { margin: 0 0 10px; }
+div.d-text ul, div.d-text ol { margin: 0 0 10px; padding-left: 20px; }
+div.d-text h4 { margin: 14px 0 6px; font: 800 14px var(--font-display); }
+div.d-text > :last-child { margin-bottom: 0; }
+.d-src { margin: 10px 0 0; font-size: 13.5px; }
+.d-src a { color: var(--ink); font-weight: 700; text-underline-offset: 3px; text-decoration-color: var(--rule); }
+.d-src a:hover { text-decoration-color: var(--ink); }
+.d-links small { font-weight: 400; color: var(--ink-3); margin-left: 6px; }
+
 .notes { font: 14px/1.6 var(--font-body); color: var(--ink-3); max-width: 80ch; }
 .notes h2 { font-family: var(--font-display); font-size: 15px; color: var(--ink-2); margin-bottom: 6px; }
 .notes ul { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 4px; }
@@ -322,6 +355,16 @@ h2 { margin: 0 0 12px; font-size: 19px; font-weight: 800; letter-spacing: -0.01e
     </section>
   </div>
 
+  <section class="card card-pad" id="notebook" aria-labelledby="h-nb" hidden>
+    <div class="nb-head">
+      <h2 id="h-nb">Cuaderno</h2>
+      <span class="nb-count" id="nb-count"></span>
+    </div>
+    <p class="nb-lede">Artículos, números de revista y textos breves. No entran en el mapa: aquí guardo lo que quiero recordar de cada uno y con qué libros dialoga.</p>
+    <div class="nb-topics" id="nb-topics" role="group" aria-label="Temas del cuaderno"></div>
+    <ul class="nb-list" id="nb-list"></ul>
+  </section>
+
   <section class="notes" aria-labelledby="h-notes">
     <h2 id="h-notes">Sobre estos datos</h2>
     <ul id="notes"></ul>
@@ -334,7 +377,9 @@ h2 { margin: 0 0 12px; font-size: 19px; font-weight: 800; letter-spacing: -0.01e
 <script>
 const DATA = /*DATA*/;
 const LANES = DATA.lanes, IDEAS = DATA.ideas, BOOKS = DATA.books, DIAGRAMS = DATA.diagrams;
+const NOTEBOOK = DATA.notebook || [];
 const byId = Object.fromEntries(BOOKS.map(b => [b.id, b]));
+const noteById = Object.fromEntries(NOTEBOOK.map(n => [n.id, n]));
 const laneIdx = Object.fromEntries(LANES.map((l, i) => [l.id, i]));
 const laneById = Object.fromEntries(LANES.map(l => [l.id, l]));
 const ideaById = Object.fromEntries(IDEAS.map(i => [i.id, i]));
@@ -400,6 +445,7 @@ function sortKey(b) {
     ['Nota media', avg.toLocaleString('es-ES', { maximumFractionDigits: 1 }), `${rated.length} puntuados`],
     ['Con reseña', reviewed, `de ${read.length}`],
   ];
+  if (NOTEBOOK.length) facts.push(['Cuaderno', NOTEBOOK.length, NOTEBOOK.length === 1 ? 'texto' : 'textos']);
   document.getElementById('facts').innerHTML = facts.map(([k, v, s]) =>
     `<div><dt>${k}</dt><dd>${v}${s ? `<small>${s}</small>` : ''}</dd></div>`).join('');
 })();
@@ -676,7 +722,7 @@ let lastFocus = null;
 function diagramHTML(key, lane) {
   const blocks = DIAGRAMS[key];
   if (!blocks) return '';
-  return `<div class="dg" style="--c:${laneColor(lane)}">` + blocks.map(bl => {
+  return `<div class="dg"${lane ? ` style="--c:${laneColor(lane)}"` : ''}>` + blocks.map(bl => {
     if (bl.kind === 'chain') return `<div><h4>${esc(bl.title)}</h4><div class="dg-chain">` +
       bl.steps.map(s => `<div class="dg-step"><b>${esc(s.h)}</b><span>${esc(s.t)}</span></div>`).join('<div class="dg-arrow" aria-hidden="true">↓</div>') + '</div></div>';
     if (bl.kind === 'notes') return `<div><h4>${esc(bl.title)}</h4><div class="dg-notes">` +
@@ -705,6 +751,8 @@ function openDrawer(id) {
   const links = [
     ...b.links.filter(l => byId[l.to]).map(l => `<li><button type="button" data-open="${l.to}">${esc(byId[l.to].title)}</button><p>${esc(l.text)}</p></li>`),
     ...sameAuthor.map(o => `<li><button type="button" data-open="${o.id}">${esc(o.title)}</button><p>Del mismo autor · ${o.read ? 'leído en ' + esc(readLabel(o)) : 'por leer'}</p></li>`),
+    ...NOTEBOOK.flatMap(n => n.links.filter(l => l.kind === 'libro' && l.to === b.id)
+      .map(l => `<li><button type="button" data-open-note="${n.id}">${esc(n.title)}</button><small>en el cuaderno</small><p>${esc(l.text)}</p></li>`)),
   ];
   drawer.style.setProperty('--c', laneColor(b.lane));
   drawer.innerHTML = `
@@ -728,14 +776,98 @@ function openDrawer(id) {
     ${b.ideas.length ? `<div class="d-sec"><h3>Hilos</h3><div class="d-chips">${b.ideas.map(i => `<button type="button" class="chip" data-idea-go="${i}">${esc(ideaById[i].label)}</button>`).join('')}</div></div>` : ''}
     ${links.length ? `<div class="d-sec"><h3>Conexiones</h3><ul class="d-links">${links.join('')}</ul></div>` : ''}
   `;
+  showDrawer();
+}
+function showDrawer() {
   drawer.classList.add('open');
   drawer.setAttribute('aria-hidden', 'false');
   drawer.scrollTop = 0;
   document.getElementById('d-close').addEventListener('click', closeDrawer);
   drawer.querySelectorAll('[data-open]').forEach(n => n.addEventListener('click', () => openDrawer(n.dataset.open)));
+  drawer.querySelectorAll('[data-open-note]').forEach(n => n.addEventListener('click', () => openNote(n.dataset.openNote)));
   drawer.querySelectorAll('[data-idea-go]').forEach(n => n.addEventListener('click', () => { state.idea = n.dataset.ideaGo; applyIdea(); closeDrawer(); }));
+  drawer.querySelectorAll('[data-topic-go]').forEach(n => n.addEventListener('click', () => {
+    nbTopic = n.dataset.topicGo; applyTopic(); closeDrawer();
+    document.getElementById('notebook').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }));
   document.getElementById('d-close').focus({ preventScroll: true });
 }
+
+/* ficha de un texto del cuaderno */
+function dateLabel(s, long) {
+  if (!s) return null;
+  const [y, m, d] = s.split('-').map(Number);
+  if (!m) return String(y);
+  const mes = long ? MES_LARGO[m - 1] : MES[m - 1];
+  return d ? `${d} de ${MES_LARGO[m - 1]} de ${y}` : `${mes} ${y}`;
+}
+function mdHTML(text) {
+  // Párrafos, listas con «-» o «1.» y subtítulos con «###». Todo se escapa.
+  const out = [];
+  let para = [], list = null;
+  const flushPara = () => { if (para.length) { out.push(`<p>${para.join(' ')}</p>`); para = []; } };
+  const flushList = () => { if (list) { out.push(`<${list.tag}>${list.items.map(i => `<li>${i}</li>`).join('')}</${list.tag}>`); list = null; } };
+  const inline = s => esc(s).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/(^|[^*])\*([^*]+)\*/g, '$1<i>$2</i>');
+  for (const raw of text.split('\n')) {
+    const line = raw.trim();
+    let m;
+    if (!line) { flushPara(); flushList(); }
+    else if ((m = line.match(/^###\s+(.*)$/))) { flushPara(); flushList(); out.push(`<h4>${inline(m[1])}</h4>`); }
+    else if ((m = line.match(/^[-*•]\s+(.*)$/)) || (m = line.match(/^\d+[.)]\s+(.*)$/))) {
+      const tag = /^\d/.test(line) ? 'ol' : 'ul';
+      flushPara();
+      if (list && list.tag !== tag) flushList();
+      list = list || { tag, items: [] };
+      list.items.push(inline(m[1]));
+    } else if (list && /^\s{2,}/.test(raw)) { list.items[list.items.length - 1] += ' ' + inline(line); }
+    else { flushList(); para.push(inline(line)); }
+  }
+  flushPara(); flushList();
+  return out.join('');
+}
+function openNote(id) {
+  const n = noteById[id];
+  if (!n) return;
+  if (!drawer.classList.contains('open')) lastFocus = document.activeElement;
+  if (state.selected) stEls[state.selected].classList.remove('sel');
+  state.selected = null;
+  unhover();
+  const meta = [
+    `<span>Fuente: <b>${esc(n.source)}</b>${n.issue ? ` · ${esc(n.issue)}` : ''}</span>`,
+    n.published ? `<span>Publicado: <b>${esc(dateLabel(n.published, true))}</b></span>` : '',
+    `<span>Leído: <b>${esc(dateLabel(n.read, true))}</b></span>`,
+  ].filter(Boolean).join('');
+  const links = [
+    ...n.links.filter(l => (l.kind === 'libro' ? byId : noteById)[l.to]).map(l => l.kind === 'libro'
+      ? `<li><button type="button" data-open="${l.to}">${esc(byId[l.to].title)}</button><small>${esc(laneById[byId[l.to].lane].label)}</small><p>${esc(l.text)}</p></li>`
+      : `<li><button type="button" data-open-note="${l.to}">${esc(noteById[l.to].title)}</button><small>en el cuaderno</small><p>${esc(l.text)}</p></li>`),
+    ...NOTEBOOK.filter(o => o.id !== n.id && !n.links.some(l => l.kind === 'cuaderno' && l.to === o.id))
+      .flatMap(o => o.links.filter(l => l.kind === 'cuaderno' && l.to === n.id)
+        .map(l => `<li><button type="button" data-open-note="${o.id}">${esc(o.title)}</button><small>en el cuaderno</small><p>${esc(l.text)}</p></li>`)),
+  ];
+  drawer.style.setProperty('--c', 'var(--bar)');
+  drawer.innerHTML = `
+    <div class="d-top">
+      <span class="d-lane"><i></i>Cuaderno</span>
+      <button type="button" class="d-close" id="d-close">Cerrar</button>
+    </div>
+    <div class="d-head">
+      <div class="d-head-text">
+        <h2 class="d-title" id="d-title">${esc(n.title)}</h2>
+        ${n.author ? `<p class="d-author">${esc(n.author)}</p>` : ''}
+      </div>
+    </div>
+    <div class="d-meta">${meta}</div>
+    ${n.url ? `<p class="d-src"><a href="${esc(n.url)}" target="_blank" rel="noopener">Leer el original ↗</a></p>` : ''}
+    <div class="d-sec"><h3>Mis notas</h3>${n.notes ? `<div class="d-notes">${mdHTML(n.notes)}</div>` : '<p class="empty">Todavía sin notas.</p>'}</div>
+    ${n.summary ? `<div class="d-sec"><h3>Resumen <span>· escrito por Claude</span></h3><div class="d-text">${mdHTML(n.summary)}</div></div>` : ''}
+    ${n.diagram ? `<div class="d-sec"><h3>Esquema <span>· escrito por Claude</span></h3>${diagramHTML(n.diagram, null)}</div>` : ''}
+    ${n.topics.length ? `<div class="d-sec"><h3>Temas</h3><div class="d-chips">${n.topics.map(t => `<button type="button" class="chip" data-topic-go="${esc(t)}">${esc(t)}</button>`).join('')}</div></div>` : ''}
+    ${links.length ? `<div class="d-sec"><h3>Conexiones</h3><ul class="d-links">${links.join('')}</ul></div>` : ''}
+  `;
+  showDrawer();
+}
+
 function closeDrawer() {
   drawer.classList.remove('open');
   drawer.setAttribute('aria-hidden', 'true');
@@ -809,6 +941,42 @@ function rowHTML(b) {
   box.querySelectorAll('[data-open]').forEach(n => n.addEventListener('click', () => openDrawer(n.dataset.open)));
 })();
 
+/* cuaderno */
+let nbTopic = null;
+function applyTopic() {
+  document.querySelectorAll('#nb-topics .chip').forEach(c => c.setAttribute('aria-pressed', String(c.dataset.topic === nbTopic)));
+  let shown = 0;
+  document.querySelectorAll('#nb-list .nb-row').forEach(r => {
+    const on = !nbTopic || noteById[r.dataset.openNote].topics.includes(nbTopic);
+    r.parentElement.hidden = !on;
+    if (on) shown++;
+  });
+  document.getElementById('nb-count').textContent = nbTopic
+    ? `${shown} de ${NOTEBOOK.length} con el tema «${nbTopic}»`
+    : `${NOTEBOOK.length} ${NOTEBOOK.length === 1 ? 'texto' : 'textos'}`;
+}
+(function notebook() {
+  if (!NOTEBOOK.length) return;
+  document.getElementById('notebook').hidden = false;
+  const list = [...NOTEBOOK].sort((a, b) => b.read.localeCompare(a.read) || a.title.localeCompare(b.title));
+  document.getElementById('nb-list').innerHTML = list.map(n => `<li><button type="button" class="nb-row" data-open-note="${n.id}">
+    <span class="m">${esc(dateLabel(n.read))}</span>
+    <span class="t">${esc(n.title)}<small>${[n.author, n.source + (n.issue ? ', ' + n.issue : '')].filter(Boolean).map(esc).join(' · ')}</small>${n.topics.length ? `<span class="tags">${n.topics.map(esc).join(' · ')}</span>` : ''}</span>
+  </button></li>`).join('');
+  document.querySelectorAll('#nb-list [data-open-note]').forEach(b => b.addEventListener('click', () => openNote(b.dataset.openNote)));
+  const counts = {};
+  for (const n of NOTEBOOK) for (const t of n.topics) counts[t] = (counts[t] || 0) + 1;
+  const topics = Object.entries(counts).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0], 'es'));
+  const box = document.getElementById('nb-topics');
+  if (!topics.length) box.remove();
+  else {
+    box.innerHTML = '<span class="ideas-label">Temas</span>' + topics.map(([t, c]) =>
+      `<button type="button" class="chip" data-topic="${esc(t)}" aria-pressed="false">${esc(t)}<span class="n">${c}</span></button>`).join('');
+    box.querySelectorAll('.chip').forEach(c => c.addEventListener('click', () => { nbTopic = nbTopic === c.dataset.topic ? null : c.dataset.topic; applyTopic(); }));
+  }
+  applyTopic();
+})();
+
 /* cobertura */
 function bars(id, buckets) {
   const max = Math.max(...buckets.map(b => b.items.length), 1);
@@ -858,6 +1026,7 @@ function bars(id, buckets) {
 /* notas */
 document.getElementById('notes').innerHTML = [
   'Las reseñas y las notas son mías. Las notas de contexto y los esquemas los ha escrito Claude, una IA, y van marcados como tales.',
+  ...(NOTEBOOK.length ? ['El cuaderno recoge artículos y textos breves que no entran en el mapa. Las notas son mías; los resúmenes y esquemas, de Claude.'] : []),
   'Los meses de lectura son aproximados.',
   'Cada libro es un archivo de texto en el repositorio. Al añadir o cambiar uno, el mapa se vuelve a publicar solo.',
   'En «Cuándo se escribió» el eje es logarítmico: cuanto más lejos en el pasado, más comprimido. Así caben la «Odisea» y los libros de 2025 en el mismo plano.',

@@ -7,6 +7,7 @@ Mapa interactivo de lo que voy leyendo: un carril por tipo de lectura, una estac
 | Carpeta | Qué hay |
 |---|---|
 | `libros/` | Un archivo Markdown por libro: datos arriba, reseña y contexto debajo |
+| `cuaderno/` | Un archivo por artículo, número de revista o texto breve: no van en el mapa |
 | `datos/carriles.yml` | Los carriles del mapa y los hilos de ideas |
 | `datos/esquemas.yml` | Los esquemas de los ensayos, por libro |
 | `web/plantilla.html` | La página del mapa |
@@ -46,6 +47,40 @@ Nota breve sobre el libro.
 ```
 
 Otros campos opcionales: `serie`, `releido: true` y `escrito_etiqueta` (por ejemplo `s. VIII a. C.`).
+
+## Añadir un texto al cuaderno
+
+Los libros van al mapa, aunque sean de ensayo o de política. Los artículos, los números de revista, los folletos y los textos cortos van al cuaderno, una sección aparte de la web con su propia lista y un filtro por temas.
+
+Crea `cuaderno/nombre-del-texto.md` (minúsculas, sin tildes, con guiones; no puede llamarse igual que un libro):
+
+```markdown
+---
+titulo: Título del artículo
+autor: Nombre del autor     # opcional
+fuente: Nombre de la revista  # revista, periódico, web, folleto…
+numero: n.º 12              # opcional
+publicado: 2026-10          # opcional: año, año-mes o año-mes-día
+leido: 2026-11              # año o año-mes
+temas: [vivienda, trabajo]  # etiquetas libres, opcional
+enlace: https://…           # opcional, al texto original
+conexiones:                 # opcional
+- libro: el-manifiesto-comunista
+  texto: Por qué se relacionan.
+- cuaderno: otro-texto-del-cuaderno
+  texto: Por qué se relacionan.
+---
+
+## Notas
+
+Lo que quiero recordar, con mis palabras. Admite párrafos, listas con `-` o `1.` y subtítulos con `###`.
+
+## Resumen
+
+Resumen del argumento, escrito por Claude.
+```
+
+El esquema, si lo hay, va en `datos/esquemas.yml` con el mismo nombre que el archivo. Las conexiones con libros aparecen también en la ficha del libro.
 
 ## Probarlo en el ordenador
 

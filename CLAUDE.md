@@ -11,6 +11,18 @@ Web estática con las lecturas del dueño del repositorio. Idioma del proyecto: 
 5. Propón `ideas` (hilos) y `conexiones` con otros libros del repositorio. Una conexión debe apoyarse en un hecho o en algo que el usuario haya dicho en una reseña.
 6. Ejecuta `python scripts/construir.py`: valida carriles, hilos y conexiones, y falla con un mensaje claro si algo no cuadra.
 
+## Tarea habitual: añadir un texto al cuaderno
+
+Criterio: un libro va a `libros/` aunque sea de ensayo o de política; un artículo, un número de revista, un folleto o un texto corto va a `cuaderno/`. Si el usuario lee un número entero de una revista, pregúntale si quiere una entrada por número o una por artículo.
+
+1. Crea `cuaderno/<slug>.md` con el formato de `README.md`. El slug no puede coincidir con el de un libro (el script lo comprueba). Si el usuario no dice el mes de lectura, usa el actual.
+2. La sección `## Notas` es la voz del usuario, como la reseña: sus palabras y sus conclusiones, arreglando solo puntuación y erratas. Si adjunta su propio resumen o esquema, va aquí como texto o lista, sin añadir nada que no haya dicho.
+3. La sección `## Resumen` la escribe Claude: tres a cinco frases con la tesis y el argumento, sacadas del texto que el usuario haya pasado. Si no tienes el texto ni lo conoces bien, déjala vacía antes que inventar.
+4. Si el texto argumenta en pasos claros, añade un esquema en `datos/esquemas.yml` con la clave del slug (mismos tipos de bloque que los libros).
+5. Propón uno a tres `temas`, reutilizando los que ya existan en `cuaderno/` antes de crear otros nuevos (minúsculas, en singular cuando se pueda). Propón `conexiones` con libros (`libro:`) o con otros textos (`cuaderno:`), con el mismo criterio que en los libros.
+6. No copies el artículo en la web: solo el resumen y, como mucho, una cita breve.
+7. Ejecuta `python scripts/construir.py`.
+
 ## Reglas
 
 - La web es pública. No pongas nombres de terceros ni detalles personales que el usuario no haya querido publicar.
