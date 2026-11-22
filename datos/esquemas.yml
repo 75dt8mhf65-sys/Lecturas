@@ -117,3 +117,17 @@ sapiens:
     t: Harari reescribe la Declaración de Independencia de Estados Unidos en «términos biológicos» para sostener que la igualdad y los derechos no existen en la naturaleza.
   - h: ¿Más felices?
     t: Cierra preguntando si todo ese poder nos ha hecho más felices y especulando con el final de Homo sapiens por la biotecnología.
+vida-de-fabrica-en-la-urss:
+- kind: pairs
+  title: Los cinco capítulos
+  rows:
+  - - El taller renovado
+    - 'De la fábrica de Guzhon a una planta moderna que, según el autor, supera el plan y fabrica aceros especiales.'
+  - - Todos estudian en la fábrica
+    - 'Escuelas nocturnas y cursos técnicos: obreros que llegan a ingenieros.'
+  - - Después del trabajo
+    - 'Club, periódico de fábrica, círculo literario y deporte: la cultura al servicio del pueblo frente al negocio.'
+  - - Nuestra educación
+    - 'Colectivismo, patriotismo y respeto al trabajo, con historias de la guerra y de los que volvieron a la fábrica.'
+  - - El derecho al orgullo
+    - 'Comparación con Estados Unidos, Gran Bretaña y Austria: el obrero soviético como un nuevo tipo de trabajador.'

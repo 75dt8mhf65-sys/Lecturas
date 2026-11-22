@@ -19,7 +19,7 @@ Criterio: un libro va a `libros/` aunque sea de ensayo o de política; un artíc
 2. La sección `## Notas` es la voz del usuario, como la reseña: sus palabras y sus conclusiones, arreglando solo puntuación y erratas. Si adjunta su propio resumen o esquema, va aquí como texto o lista, sin añadir nada que no haya dicho.
 3. La sección `## Resumen` la escribe Claude: tres a cinco frases con la tesis y el argumento, sacadas del texto que el usuario haya pasado. Si no tienes el texto ni lo conoces bien, déjala vacía antes que inventar.
 4. Si el texto argumenta en pasos claros, añade un esquema en `datos/esquemas.yml` con la clave del slug (mismos tipos de bloque que los libros).
-5. Propón uno a tres `temas`, reutilizando los que ya existan en `cuaderno/` antes de crear otros nuevos (minúsculas, en singular cuando se pueda). Propón `conexiones` con libros (`libro:`) o con otros textos (`cuaderno:`), con el mismo criterio que en los libros.
+5. Propón uno a tres `temas`, reutilizando los que ya existan en `cuaderno/` antes de crear otros nuevos (minúsculas salvo siglas, en singular cuando se pueda). Propón `conexiones` con libros (`libro:`) o con otros textos (`cuaderno:`), con el mismo criterio que en los libros.
 6. No copies el artículo en la web: solo el resumen y, como mucho, una cita breve.
 7. Ejecuta `python scripts/construir.py`.
 
