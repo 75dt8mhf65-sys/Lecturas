@@ -5,11 +5,12 @@ Web estática con las lecturas del dueño del repositorio. Idioma del proyecto: 
 ## Tarea habitual: añadir o actualizar un libro
 
 1. Crea o edita `libros/<slug>.md` con el formato descrito en `README.md`. El slug va en minúsculas, sin tildes y con guiones.
-2. La sección `## Reseña` es la voz del usuario: usa sus palabras, arreglando solo puntuación y erratas. No añadas opiniones que no haya dado ni estrellas que no haya dicho.
+2. La sección `## Reseña` es la voz del usuario: usa sus palabras, arreglando solo puntuación y erratas. No añadas opiniones que no haya dado ni estrellas que no haya dicho. La nota admite medias (2.5).
 3. La sección `## Contexto` la escribe Claude: dos o tres frases con datos comprobables sobre el libro. Si no conoces bien el libro, déjala vacía antes que inventar.
-4. Para ensayo, filosofía o divulgación, añade un esquema en `datos/esquemas.yml` con la clave del slug. Tipos de bloque: `chain` (pasos encadenados), `notes` (ideas sueltas) y `pairs` (tabla de dos columnas).
-5. Propón `ideas` (hilos) y `conexiones` con otros libros del repositorio. Una conexión debe apoyarse en un hecho o en algo que el usuario haya dicho en una reseña.
-6. Ejecuta `python scripts/construir.py`: valida carriles, hilos y conexiones, y falla con un mensaje claro si algo no cuadra.
+4. En los libros de Warhammer 40.000 añade `## Trama`: resumen de lo que ocurre, con spoilers, escrito por Claude, que empiece por dónde se sitúa el libro en la cronología del universo. Sirve para que el usuario lo ubique en la línea de libros; la web lo muestra plegado. Apóyate en fuentes (Lexicanum, reseñas) y no inventes lo que no encuentres.
+5. Para ensayo, filosofía o divulgación, añade un esquema en `datos/esquemas.yml` con la clave del slug. Tipos de bloque: `chain` (pasos encadenados), `notes` (ideas sueltas) y `pairs` (tabla de dos columnas).
+6. Propón `ideas` (hilos) y `conexiones` con otros libros del repositorio. Una conexión debe apoyarse en un hecho o en algo que el usuario haya dicho en una reseña.
+7. Ejecuta `python scripts/construir.py`: valida carriles, hilos y conexiones, y falla con un mensaje claro si algo no cuadra.
 
 ## Tarea habitual: añadir un texto al cuaderno
 

@@ -153,8 +153,11 @@ def main():
             elif not re.fullmatch(r"\d{4}-(0[1-9]|1[0-2])", leido):
                 mal(f"'leido: {leido}' debe ser AAAA o AAAA-MM")
         nota = d.get("nota") or 0
-        if nota not in (0, 1, 2, 3, 4, 5):
-            mal("'nota' debe ir de 1 a 5")
+        if not isinstance(nota, (int, float)) or (nota and not (1 <= nota <= 5 and nota * 2 == int(nota * 2))):
+            mal("'nota' debe ir de 1 a 5, con medias si hace falta (por ejemplo 2.5)")
+            nota = 0
+        elif nota == int(nota):
+            nota = int(nota)
         conexiones = []
         for c in d.get("conexiones") or []:
             if c.get("libro") not in ids:
@@ -178,6 +181,7 @@ def main():
             "ideas": d.get("ideas") or [],
             "lang": d.get("lengua"),
             "context": s.get("contexto") or None,
+            "plot": s.get("trama") or None,
             "diagram": ruta.stem if ruta.stem in esquemas else None,
             "links": conexiones,
             "isbn": str(d["isbn"]) if d.get("isbn") else None,

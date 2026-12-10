@@ -26,7 +26,7 @@ autor: Thomas Mann
 estado: leido          # leido o pendiente
 leido: 2027-03         # año o año-mes
 escrito: 1924          # negativo para antes de Cristo
-nota: 4                # de 1 a 5, opcional
+nota: 4                # de 1 a 5 (admite medias: 2.5), opcional
 carril: literatura     # uno de datos/carriles.yml
 ideas: [culpa, dios]   # hilos de datos/carriles.yml, opcional
 lengua: alemán
@@ -44,6 +44,10 @@ Lo que me ha parecido.
 ## Contexto
 
 Nota breve sobre el libro.
+
+## Trama
+
+Opcional: resumen completo con spoilers. En la web sale plegado.
 ```
 
 Otros campos opcionales: `serie`, `releido: true` y `escrito_etiqueta` (por ejemplo `s. VIII a. C.`).
