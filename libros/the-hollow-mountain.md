@@ -6,7 +6,7 @@ estado: leido
 leido: 2026-12
 escrito: 2019
 nota: 3.5
-carril: cf
+carril: warhammer
 ideas: [poder, dios]
 lengua: inglés
 paginas: 352

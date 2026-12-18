@@ -13,6 +13,8 @@ carriles:
   label: Poesía
 - id: comic
   label: Cómic e ilustración
+- id: warhammer
+  label: Warhammer
 hilos:
 - id: poder
   label: Poder y revolución

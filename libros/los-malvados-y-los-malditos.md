@@ -6,7 +6,7 @@ estado: leido
 leido: 2025-11
 escrito: 2019
 nota: 2
-carril: cf
+carril: warhammer
 ideas: [sobrenatural]
 lengua: inglés
 paginas: 504

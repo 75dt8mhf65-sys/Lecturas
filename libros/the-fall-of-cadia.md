@@ -5,7 +5,7 @@ estado: leido
 leido: 2026-07
 escrito: 2023
 nota: 3
-carril: cf
+carril: warhammer
 ideas: [fin, poder]
 lengua: inglés
 paginas: 542
