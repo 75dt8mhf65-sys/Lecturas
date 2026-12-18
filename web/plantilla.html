@@ -778,6 +778,7 @@ function openDrawer(id) {
     ${b.status === 'leido' ? `<div class="d-sec"><h3>Reseña</h3>${b.review ? `<p class="d-review">${esc(b.review)}</p>` : '<p class="empty">Todavía sin reseña.</p>'}</div>` : ''}
     <div class="d-sec"><h3>Contexto <span>· escrito por Claude</span></h3>${b.context ? `<p class="d-text">${esc(b.context)}</p>` : '<p class="empty">Sin nota de contexto.</p>'}</div>
     ${b.plot ? `<div class="d-sec"><h3>Trama <span>· escrito por Claude</span></h3><details class="d-plot"><summary>Mostrar la trama completa (con spoilers)</summary><div class="d-text">${mdHTML(b.plot)}</div></details></div>` : ''}
+    ${b.lore ? `<div class="d-sec"><h3>Trasfondo <span>· escrito por Claude</span></h3><details class="d-plot"><summary>Mostrar el trasfondo del universo</summary><div class="d-text">${mdHTML(b.lore)}</div></details></div>` : ''}
     ${b.diagram ? `<div class="d-sec"><h3>Esquema <span>· escrito por Claude</span></h3>${diagramHTML(b.diagram, b.lane)}</div>` : ''}
     ${b.ideas.length ? `<div class="d-sec"><h3>Hilos</h3><div class="d-chips">${b.ideas.map(i => `<button type="button" class="chip" data-idea-go="${i}">${esc(ideaById[i].label)}</button>`).join('')}</div></div>` : ''}
     ${links.length ? `<div class="d-sec"><h3>Conexiones</h3><ul class="d-links">${links.join('')}</ul></div>` : ''}

@@ -182,6 +182,7 @@ def main():
             "lang": d.get("lengua"),
             "context": s.get("contexto") or None,
             "plot": s.get("trama") or None,
+            "lore": s.get("trasfondo") or None,
             "diagram": ruta.stem if ruta.stem in esquemas else None,
             "links": conexiones,
             "isbn": str(d["isbn"]) if d.get("isbn") else None,

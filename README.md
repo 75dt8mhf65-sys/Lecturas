@@ -48,6 +48,10 @@ Nota breve sobre el libro.
 ## Trama
 
 Opcional: resumen completo con spoilers. En la web sale plegado.
+
+## Trasfondo
+
+Opcional: explicación del universo de ficción que el libro deja a medias. En la web sale plegado.
 ```
 
 Otros campos opcionales: `serie`, `releido: true` y `escrito_etiqueta` (por ejemplo `s. VIII a. C.`).
