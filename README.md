@@ -17,6 +17,8 @@ Cada cambio en la rama `main` vuelve a construir y publicar la web.
 
 ## Añadir un libro
 
+Cada ficha tiene su propio enlace: la dirección del mapa seguida de `#` y el nombre del archivo, por ejemplo `https://75dt8mhf65-sys.github.io/Lecturas/#the-hollow-mountain`. Al abrir una ficha, la barra de direcciones ya muestra ese enlace.
+
 Crea `libros/nombre-del-libro.md` (minúsculas, sin tildes, con guiones):
 
 ```markdown

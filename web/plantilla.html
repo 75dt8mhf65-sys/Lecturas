@@ -740,9 +740,19 @@ function diagramHTML(key, lane) {
     return '';
   }).join('') + '</div>';
 }
+function setHash(id) {
+  try { history.replaceState(null, '', id ? '#' + encodeURIComponent(id) : location.pathname + location.search); } catch (e) {}
+}
+function openFromHash() {
+  const id = decodeURIComponent(location.hash.slice(1));
+  if (byId[id]) openDrawer(id);
+  else if (noteById[id]) openNote(id);
+  else if (drawer.classList.contains('open')) closeDrawer();
+}
 function openDrawer(id) {
   const b = byId[id];
   if (!b) return;
+  setHash(id);
   if (!drawer.classList.contains('open')) lastFocus = document.activeElement;
   if (state.selected) stEls[state.selected].classList.remove('sel');
   state.selected = id;
@@ -838,6 +848,7 @@ function mdHTML(text) {
 function openNote(id) {
   const n = noteById[id];
   if (!n) return;
+  setHash(id);
   if (!drawer.classList.contains('open')) lastFocus = document.activeElement;
   if (state.selected) stEls[state.selected].classList.remove('sel');
   state.selected = null;
@@ -879,6 +890,7 @@ function openNote(id) {
 }
 
 function closeDrawer() {
+  setHash(null);
   drawer.classList.remove('open');
   drawer.setAttribute('aria-hidden', 'true');
   if (state.selected) stEls[state.selected].classList.remove('sel');
@@ -1050,6 +1062,8 @@ buildIdeas();
 svg.classList.add('no-anim');
 render(true);
 requestAnimationFrame(() => requestAnimationFrame(() => svg.classList.remove('no-anim')));
+openFromHash();
+window.addEventListener('hashchange', openFromHash);
 if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { drawLabels(); applyIdea(); });
 </script>
 </body>
