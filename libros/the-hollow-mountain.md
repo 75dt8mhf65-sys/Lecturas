@@ -5,6 +5,7 @@ serie: Vaults of Terra · 2
 estado: leido
 leido: 2026-12
 escrito: 2019
+nota: 3.5
 carril: cf
 ideas: [poder, dios]
 lengua: inglés
@@ -12,12 +13,14 @@ paginas: 352
 isbn: '9781789990300'
 conexiones:
 - libro: the-carrion-throne
-  texto: Continuación directa, con Crowl y Spinoza persiguiendo a los poderosos que estaban detrás de la conspiración del primer libro.
+  texto: 'Continuación directa. De la reseña: repite la estructura del primero, que solo explota en el último tercio.'
 - libro: the-emperors-legion
   texto: Los dos viven en Terra la apertura de la Gran Fisura; aquí, desde el Astronomicón, que se apaga.
 ---
 
 ## Reseña
+
+Con mejor ritmo que el primer libro, aun así no consigue ser entretenido de principio a fin, teniendo la misma estructura de explotar en el último tercio sin conseguir un interés en la primera parte. No releer. La trama del trono es interesantísima, pero, para los pocos glimpse de info que hay, mejor repasarlo por otras fuentes.
 
 ## Contexto
 
