@@ -5,6 +5,7 @@ serie: Vaults of Terra · 3
 estado: leido
 leido: 2026-12
 escrito: 2022
+nota: 4
 carril: warhammer
 ideas: [poder, otro]
 lengua: inglés
@@ -12,12 +13,14 @@ paginas: 368
 isbn: '9781800262454'
 conexiones:
 - libro: the-hollow-mountain
-  texto: Continuación directa y cierre de la trilogía de Crowl y Spinoza.
+  texto: 'Continuación directa y cierre de la trilogía. De la reseña: mucho mejor que los dos anteriores.'
 - libro: belisarius-cawl-la-gran-obra
   texto: 'Dos atajos xenos para salvar al Imperio: Cawl quiere tecnología necrona para cerrar la Gran Fisura; aquí el Mechanicus pacta con los drukhari para arreglar el Trono Dorado.'
 ---
 
 ## Reseña
+
+Mucho mejor que los dos anteriores de la trilogía, pese al final. Me temo que la trama del trono la van a dejar ahí años sin avanzarla, pero es lo más interesante de todo. Este libro lo he devorado.
 
 ## Contexto
 
