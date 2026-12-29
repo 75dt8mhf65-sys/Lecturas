@@ -52,4 +52,6 @@ Segunda novela de la trilogía «Vaults of Terra» (Warhammer 40.000), entre «T
 
 **La Gran Fisura.** Tras la 13.ª Cruzada Negra, al abrirse la Gran Fisura, el Astronomicón se apagó: unos días en algunos mundos y meses en otros. En Terra duró treinta y tres días.
 
-**Lo que añade «Vaults of Terra» (hasta este libro).** El Trono está fallando y nadie en el Imperio sabe arreglarlo. Por eso el lord inquisidor Rassilo, con el apoyo de tres Altos Señores (Raskian, Dhanda y Franck), metió en Terra a un hemónculo drukhari para que lo reparara; el hemónculo los traicionó. La Montaña Hueca, por su parte, hace tiempo que funciona como amplificador del Trono, porque el Emperador ya no basta para mantener el faro.
+**Lo que añade «Vaults of Terra».** El Trono está fallando y nadie en el Imperio sabe arreglarlo. Por eso el lord inquisidor Rassilo, con el apoyo de tres Altos Señores (Raskian, Dhanda y Franck), metió en Terra a un hemónculo drukhari para que lo reparara; el hemónculo los traicionó. La Montaña Hueca, por su parte, hace tiempo que funciona como amplificador del Trono, porque el Emperador ya no basta para mantener el faro.
+
+Lo que se descubre en «The Dark City» sobre el Trono está en el trasfondo de su ficha, para no destripar el final de la trilogía aquí.
